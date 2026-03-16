@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Moreland Associates</title>
+  <meta name="description" content="Moreland Associates helps technology companies build market traction. A select group of senior executives with demonstrated abilities in entrepreneurship, leadership, strategy, and execution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+<style>
+/* ---- Pillar card micro-animations ---- */
+.pillar-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--blue);
+  cursor: default;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+}
+.pillar-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.pillar-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 40px rgba(43, 91, 168, 0.15);
+  border-top-color: var(--blue-mid);
+}
+.pillar-card .pillar-emoji {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pillar-card:hover .pillar-emoji {
+  transform: scale(1.25) rotate(-8deg);
+}
+.pillar-card h3 { font-family: var(--font-heading); color: var(--navy); margin-bottom: 10px; }
+.pillar-card p  { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+</style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="../index.html" class="navbar__logo">Moreland Associates</a>
+      <nav class="navbar__links" aria-label="Main navigation">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">How We Work</a>
+        <a href="../index.html#why-moreland">Why Moreland</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../market-traction-assessment/index.html" class="btn btn--primary">Assess Your Traction</a>
+      </nav>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="navbar__mobile-menu" id="mobileMenu">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">How We Work</a>
+      <a href="../index.html#why-moreland">Why Moreland</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a href="../market-traction-assessment/index.html" class="btn btn--primary">Assess Your Traction</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow" style="background:rgba(127,184,220,0.15);border:1px solid rgba(127,184,220,0.3);color:var(--blue-light);">Our Story</span>
+          <h1>About Moreland Associates</h1>
+          <p>A select group of talented senior executives with demonstrated abilities in entrepreneurship, leadership, strategy, and execution.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="section" style="background: var(--white);">
+      <div class="container">
+        <div style="max-width: 760px; margin-inline: auto;">
+          <div class="section-header">
+            <span class="eyebrow eyebrow--light" style="color:var(--blue);">Who We Are</span>
+            <h2>Helping Technology Companies Build Market Traction</h2>
+          </div>
+          <p style="font-size:1.1rem; color:var(--text-light); line-height:1.8; margin-bottom:24px;">
+            Moreland Associates helps technology companies build market traction. We are a select group of talented senior executives with demonstrated abilities in entrepreneurship, leadership, strategy, and execution. Our experience ranges from executive management in mature companies to founding positions in technology start-ups.
+          </p>
+          <p style="font-size:1.1rem; color:var(--text-light); line-height:1.8; margin-bottom:24px;">
+            CEOs, COOs, CMOs, and Venture Capital partners have leveraged Moreland's team to achieve success. Moreland offers customized initiatives which are flexible in duration and content, as well as interim executive services.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="section--sm" style="background: linear-gradient(135deg, #2B5BA8 0%, #1a4a8a 100%);">
+      <div class="container">
+        <div style="max-width: 760px; margin-inline: auto; text-align: center; padding-block: 20px;">
+          <p style="font-family: var(--font-heading); font-size: clamp(1.3rem, 3vw, 1.9rem); font-style: italic; color: white; line-height: 1.6; margin-bottom: 20px;">
+            &ldquo;As entrepreneurs we know the inherent challenge in defining and refining the best path to success and staying focused on the goal.&rdquo;
+          </p>
+          <p style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6);">Moreland Associates</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values / Pillars -->
+    <section class="section" style="background: var(--bg-light);">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow--light" style="color:var(--blue);">What Drives Us</span>
+          <h2>Five Pillars of Our Practice</h2>
+          <p>Every engagement we take is grounded in these principles.</p>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:48px;">
+          <div class="pillar-card">
+            <span class="pillar-emoji">🔥</span>
+            <h3>Passion</h3>
+            <p style="font-size:0.9rem; color:var(--text-light); line-height:1.65;">We care about your success as much as you do. Market traction is not just a deliverable — it's our obsession.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-emoji">⚡</span>
+            <h3>Agility</h3>
+            <p style="font-size:0.9rem; color:var(--text-light); line-height:1.65;">Markets move fast. We mobilize quickly, adapt strategies in real time, and help you outmaneuver larger, slower competitors.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-emoji">🎯</span>
+            <h3>Focus</h3>
+            <p style="font-size:0.9rem; color:var(--text-light); line-height:1.65;">We identify the one or two levers that will move your market position — and concentrate all energy there, not on noise.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-emoji">🤝</span>
+            <h3>Commitment</h3>
+            <p style="font-size:0.9rem; color:var(--text-light); line-height:1.65;">We treat every engagement as if we own the outcome. Your milestones are our milestones, your wins are our wins.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-emoji">🔭</span>
+            <h3>Vision</h3>
+            <p style="font-size:0.9rem; color:var(--text-light); line-height:1.65;">We see the destination before the path is clear — helping you chart the course to category leadership before competitors realize it exists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section class="section" style="background: var(--white);">
+      <div class="container">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:48px; align-items:center; max-width:960px; margin-inline:auto;">
+          <div>
+            <span class="eyebrow eyebrow--light" style="color:var(--blue);">Our Approach</span>
+            <h2 style="text-align:left; margin-top:16px; margin-bottom:20px;">Customized, Flexible, Executive-Led</h2>
+            <p style="color:var(--text-light); line-height:1.8; margin-bottom:16px;">Moreland offers customized initiatives which are flexible in duration and content. Whether you need a focused 90-day sprint, an ongoing fractional executive engagement, or a full-scale marketing transformation, we structure our involvement around your specific situation.</p>
+            <p style="color:var(--text-light); line-height:1.8;">Our team has experience spanning executive management in mature public companies to founding roles in early-stage technology startups — giving us the range to meet you exactly where you are.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:var(--bg-very-light-blue); border-radius:var(--radius-md); padding:24px; display:flex; gap:16px; align-items:flex-start;">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">1</div>
+              <div><h4 style="color:var(--navy); margin-bottom:6px;">Interim Executive Services</h4><p style="font-size:0.9rem; color:var(--text-light); line-height:1.6;">Embedded senior leadership — CMO, VP Marketing, VP Business Development — for as long as you need us.</p></div>
+            </div>
+            <div style="background:var(--bg-very-light-blue); border-radius:var(--radius-md); padding:24px; display:flex; gap:16px; align-items:flex-start;">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">2</div>
+              <div><h4 style="color:var(--navy); margin-bottom:6px;">Customized Marketing Programs</h4><p style="font-size:0.9rem; color:var(--text-light); line-height:1.6;">Product marketing, corporate marketing, field events, and revenue lifecycle programs built for your stage and segment.</p></div>
+            </div>
+            <div style="background:var(--bg-very-light-blue); border-radius:var(--radius-md); padding:24px; display:flex; gap:16px; align-items:flex-start;">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">3</div>
+              <div><h4 style="color:var(--navy); margin-bottom:6px;">Traction Assessment & Strategy</h4><p style="font-size:0.9rem; color:var(--text-light); line-height:1.6;">A diagnostic framework that pinpoints your traction stage and produces a prioritized action plan.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section" style="background: var(--bg-very-light-blue);">
+      <div class="container">
+        <div style="max-width:660px; margin-inline:auto; text-align:center;">
+          <span class="eyebrow eyebrow--light" style="color:var(--blue);">Get In Touch</span>
+          <h2 style="margin-top:16px; margin-bottom:16px;">Interested in Working With Us?</h2>
+          <p style="color:var(--text-light); font-size:1.05rem; margin-bottom:12px;">Give us a call or fill out the contact form and we'll be in touch within one business day.</p>
+          <p style="color:var(--text-light); font-size:0.95rem; margin-bottom:36px;">Business hours: Monday–Friday, 8am to 5pm</p>
+          <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+            <a href="tel:+15108337308" class="btn btn--primary btn--lg">Call (510) 833-7308</a>
+            <a href="../index.html#contact" class="btn btn--outline-blue btn--lg">Send a Message</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="footer__logo">Moreland Associates</a>
+          <p class="footer__tagline">Seasoned executive entrepreneurs helping technology companies achieve the beachhead position that changes everything.</p>
+          <p class="footer__copy">&copy; 2025 Moreland Associates. All rights reserved.</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-heading">Services</h4>
+          <ul class="footer__links">
+            <li><a href="../interim-executive/index.html">Interim Executive</a></li>
+            <li><a href="../product-marketing/index.html">Product Marketing</a></li>
+            <li><a href="../corporate-marketing/index.html">Corporate Marketing</a></li>
+            <li><a href="../field-events/index.html">Field Events</a></li>
+            <li><a href="../revenue-lifecycle/index.html">Revenue Lifecycle Management</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-heading">Company</h4>
+          <ul class="footer__links">
+            <li><a href="../about/index.html">About</a></li>
+            <li><a href="../index.html#traction">Traction Journey</a></li>
+            <li><a href="../index.html#why-moreland">Why Moreland</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <a href="mailto:hello@morelandassociates.com">hello@morelandassociates.com</a>
+        <span class="footer__bottom-divider">&middot;</span>
+        <a href="tel:+14155550192">+1 (415) 555-0192</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // ---- Pillar card entrance animation ----
+    if ('IntersectionObserver' in window) {
+      const cards = document.querySelectorAll('.pillar-card');
+      // Stagger delay: each card gets 100ms more than the previous
+      cards.forEach((card, i) => {
+        card.style.transitionDelay = (i * 0.1) + 's';
+      });
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      cards.forEach(card => obs.observe(card));
+    } else {
+      // Fallback: show immediately
+      document.querySelectorAll('.pillar-card').forEach(c => c.classList.add('in-view'));
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Traction Test — Moreland Associates</title>
+  <meta name="description" content="Take 30 seconds to pinpoint your company's current position on the road to market traction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .quiz-section { background: var(--bg-light); padding-block: 80px; }
+    .quiz-intro { max-width: 700px; margin-inline: auto; text-align: center; margin-bottom: 56px; }
+    .quiz-intro h2 { margin-bottom: 16px; color: var(--navy); }
+    .quiz-intro p { color: var(--text-light); font-size: 1.05rem; }
+    .quiz-form { max-width: 720px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+    .quiz-question { background: var(--white); border-radius: var(--radius-md); padding: 28px 32px; box-shadow: var(--shadow); border: 2px solid transparent; transition: border-color 0.2s; }
+    .quiz-question.answered { border-color: var(--blue-light); }
+    .quiz-question__milestone { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .quiz-question__text { font-size: 1rem; font-weight: 600; color: var(--navy); line-height: 1.55; margin-bottom: 20px; }
+    .quiz-options { display: flex; gap: 12px; }
+    .quiz-option { flex: 1; }
+    .quiz-option input[type="radio"] { display: none; }
+    .quiz-option label { display: flex; align-items: center; justify-content: center; padding: 12px 20px; border: 2px solid #E2EDF5; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.2s; }
+    .quiz-option label:hover { border-color: var(--blue-mid); color: var(--navy); }
+    .quiz-option--yes input:checked + label { border-color: #16a34a; background: #f0fdf4; color: #16a34a; }
+    .quiz-option--no  input:checked + label { border-color: #dc2626; background: #fef2f2; color: #dc2626; }
+    .quiz-submit-wrap { text-align: center; margin-top: 12px; }
+    .quiz-results { display: none; max-width: 760px; margin-inline: auto; }
+    .quiz-results.visible { display: block; }
+    .quiz-results__headline { text-align: center; margin-bottom: 48px; }
+    .quiz-results__headline h2 { color: var(--navy); margin-bottom: 12px; }
+    .quiz-results__headline p { color: var(--text-light); font-size: 1rem; }
+    .result-stage { display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: var(--radius-md); margin-bottom: 16px; border: 2px solid transparent; }
+    .result-stage--passed { background: #f0fdf4; border-color: #86efac; }
+    .result-stage--current { background: var(--bg-very-light-blue); border-color: var(--blue); box-shadow: 0 4px 20px rgba(43,91,168,0.12); }
+    .result-stage--ahead { background: var(--bg-light); border-color: #E2EDF5; opacity: 0.65; }
+    .result-stage__icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .result-stage--passed .result-stage__icon { background: #dcfce7; }
+    .result-stage--current .result-stage__icon { background: var(--blue); color: white; font-size: 1rem; font-weight: 700; }
+    .result-stage--ahead  .result-stage__icon { background: #E2EDF5; }
+    .result-stage__num { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .result-stage--passed .result-stage__num { color: #16a34a; }
+    .result-stage--current .result-stage__num { color: var(--blue); }
+    .result-stage--ahead  .result-stage__num { color: var(--text-light); }
+    .result-stage__title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .result-stage--current .result-stage__title { color: var(--blue); }
+    .result-badge { display: inline-block; background: var(--blue); color: white; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+    .result-stage__desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.55; }
+    .results-cta { background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%); border-radius: var(--radius-lg); padding: 48px; text-align: center; margin-top: 40px; }
+    .results-cta h3 { color: white; font-family: var(--font-heading); font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 16px; }
+    .results-cta p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 28px; max-width: 500px; margin-inline: auto; }
+    .quiz-retake { display: block; margin: 16px auto 0; background: none; border: none; color: rgba(255,255,255,0.55); font-size: 0.9rem; cursor: pointer; font-family: var(--font-body); text-decoration: underline; }
+    .quiz-retake:hover { color: white; }
+    @media (max-width: 600px) { .quiz-question { padding: 20px; } .quiz-options { gap: 8px; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="../index.html" class="navbar__logo">Moreland Associates</a>
+      <nav class="navbar__links" aria-label="Main navigation">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">How We Work</a>
+        <a href="../index.html#why-moreland">Why Moreland</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../market-traction-assessment/index.html" class="btn btn--primary">Assess Your Traction</a>
+      </nav>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="navbar__mobile-menu" id="mobileMenu">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">How We Work</a>
+      <a href="../index.html#why-moreland">Why Moreland</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a href="../market-traction-assessment/index.html" class="btn btn--primary">Assess Your Traction</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow" style="background:rgba(127,184,220,0.15);border:1px solid rgba(127,184,220,0.3);color:var(--blue-light);">Market Traction Test</span>
+          <h1>Where Are You on the Road to Market Traction?</h1>
+          <p>From concept phase through segment dominance, there are predictable milestones every technology company passes on the way to market traction. Take 30 seconds to find out exactly where you stand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <div class="container">
+
+        <div id="quizWrap">
+          <div class="quiz-intro">
+            <h2>Take The Test</h2>
+            <p>Answer six quick yes/no questions to pinpoint your current position on the road to market traction. Once you're done, we'll show you the milestones you've passed and those that lie ahead.</p>
+          </div>
+          <form class="quiz-form" id="quizForm" novalidate>
+            <div class="quiz-question" data-question="0">
+              <div class="quiz-question__milestone">Stage 1 — Eureka</div>
+              <div class="quiz-question__text">Is the product developed and ready for sale to a customer for a live deployment?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q0" id="q0y" value="yes" /><label for="q0y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q0" id="q0n" value="no" /><label for="q0n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="1">
+              <div class="quiz-question__milestone">Stage 2 — Kaa-Ching</div>
+              <div class="quiz-question__text">Have you sold, shipped, installed, invoiced, and been paid for your first product?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q1" id="q1y" value="yes" /><label for="q1y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q1" id="q1n" value="no" /><label for="q1n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="2">
+              <div class="quiz-question__milestone">Stage 3 — Two Thumbs Up</div>
+              <div class="quiz-question__text">Do you have customers who are credible to your prospects?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q2" id="q2y" value="yes" /><label for="q2y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q2" id="q2n" value="no" /><label for="q2n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="3">
+              <div class="quiz-question__milestone">Stage 4 — Momentum</div>
+              <div class="quiz-question__text">Have you targeted a single market segment and are your salespeople increasingly able to predict their closure rate for prospects in that segment?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q3" id="q3y" value="yes" /><label for="q3y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q3" id="q3n" value="no" /><label for="q3n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="4">
+              <div class="quiz-question__milestone">Stage 5 — Building Buzz</div>
+              <div class="quiz-question__text">Do the industry analysts recognize your company as having the #1, #2, or #3 product in the market segment?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q4" id="q4y" value="yes" /><label for="q4y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q4" id="q4n" value="no" /><label for="q4n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="5">
+              <div class="quiz-question__milestone">Stage 6 — Market Traction</div>
+              <div class="quiz-question__text">Are you the dominant player in the target segment?</div>
+              <div class="quiz-options">
+                <div class="quiz-option quiz-option--yes"><input type="radio" name="q5" id="q5y" value="yes" /><label for="q5y">&#10003;&nbsp; Yes</label></div>
+                <div class="quiz-option quiz-option--no"><input type="radio" name="q5" id="q5n" value="no" /><label for="q5n">&#10005;&nbsp; No</label></div>
+              </div>
+            </div>
+            <div class="quiz-submit-wrap">
+              <button type="submit" class="btn btn--primary btn--lg">See My Results &rarr;</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="quiz-results" id="quizResults">
+          <div class="quiz-results__headline">
+            <span class="eyebrow" style="background:rgba(43,91,168,0.08);color:var(--blue);border:1px solid rgba(43,91,168,0.15);margin-bottom:20px;">Your Results</span>
+            <h2 id="resultsHeadline"></h2>
+            <p id="resultsSub"></p>
+          </div>
+          <div id="stagesDisplay"></div>
+          <div class="results-cta">
+            <h3>Ready to Accelerate to the Next Stage?</h3>
+            <p>Moreland Associates specializes in helping technology companies address the sales and marketing challenges at each phase and compress the time to market traction.</p>
+            <a href="../index.html#contact" class="btn btn--primary btn--lg">Talk to Moreland Associates &rarr;</a>
+            <button class="quiz-retake" id="retakeBtn">Retake the test</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="footer__logo">Moreland Associates</a>
+          <p class="footer__tagline">Seasoned executive entrepreneurs helping technology companies achieve the beachhead position that changes everything.</p>
+          <p class="footer__copy">&copy; 2025 Moreland Associates. All rights reserved.</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-heading">Services</h4>
+          <ul class="footer__links">
+            <li><a href="../interim-executive/index.html">Interim Executive</a></li>
+            <li><a href="../product-marketing/index.html">Product Marketing</a></li>
+            <li><a href="../corporate-marketing/index.html">Corporate Marketing</a></li>
+            <li><a href="../field-events/index.html">Field Events</a></li>
+            <li><a href="../revenue-lifecycle/index.html">Revenue Lifecycle Management</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-heading">Company</h4>
+          <ul class="footer__links">
+            <li><a href="../about/index.html">About</a></li>
+            <li><a href="../index.html#traction">Traction Journey</a></li>
+            <li><a href="../index.html#why-moreland">Why Moreland</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <a href="mailto:hello@morelandassociates.com">hello@morelandassociates.com</a>
+        <span class="footer__bottom-divider">&middot;</span>
+        <a href="tel:+14155550192">+1 (415) 555-0192</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.querySelectorAll('.quiz-question').forEach(q => {
+      q.querySelectorAll('input').forEach(r => r.addEventListener('change', () => q.classList.add('answered')));
+    });
+
+    const stages = [
+      { num:'01', name:'Eureka',         emoji:'💡', desc:'The insight that changes everything — identifying a genuine unmet need and building a product ready for live deployment.' },
+      { num:'02', name:'Kaa-Ching',      emoji:'💰', desc:'Proof of revenue — your first customers validating that the market will pay for your solution.' },
+      { num:'03', name:'Two Thumbs Up',  emoji:'👍', desc:'Customer validation — credible advocates and references that confirm product-market fit.' },
+      { num:'04', name:'Momentum',       emoji:'🚀', desc:'Scalable growth engine firing — targeted segment, repeatable pipeline, and increasingly predictable sales.' },
+      { num:'05', name:'Building Buzz',  emoji:'📣', desc:'Category awareness — industry analysts recognize you as a top-3 player in your market segment.' },
+      { num:'06', name:'Market Traction',emoji:'🏆', desc:'Dominant market segment position — the beachhead that unlocks scale and competitive moats.' },
+    ];
+
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let passedCount = 0;
+      for (let i = 0; i < 6; i++) {
+        const v = this.querySelector('input[name="q'+i+'"]:checked');
+        if (v && v.value === 'yes') passedCount = i + 1; else break;
+      }
+      const allPassed = passedCount === 6;
+      const hl = document.getElementById('resultsHeadline');
+      const sb = document.getElementById('resultsSub');
+      if (allPassed) {
+        hl.textContent = "You've achieved Market Traction!";
+        sb.textContent = "Congratulations — you've passed all six milestones. Let's talk about defending your position and expanding to new segments.";
+      } else if (passedCount === 0) {
+        hl.textContent = "You're at the Starting Line";
+        sb.textContent = "You're in the earliest phase of the traction journey. The milestones ahead are achievable — let's build the roadmap together.";
+      } else {
+        hl.textContent = "You're at Stage " + (passedCount + 1) + ": " + stages[passedCount].name;
+        sb.textContent = "You've passed " + passedCount + " milestone" + (passedCount > 1 ? 's' : '') + ". Here's where you stand on the road to market traction.";
+      }
+      const display = document.getElementById('stagesDisplay');
+      display.innerHTML = '';
+      stages.forEach(function(stage, idx) {
+        let type = (idx < passedCount || (allPassed && idx === 5)) ? 'passed' : (idx === passedCount && !allPassed) ? 'current' : 'ahead';
+        const icon = type === 'passed' ? '&#10003;' : stage.emoji;
+        const badge = type === 'current' ? '<span class="result-badge">You are here</span>' : '';
+        display.innerHTML += '<div class="result-stage result-stage--'+type+'"><div class="result-stage__icon">'+icon+'</div><div><div class="result-stage__num">Stage '+stage.num+'</div><div class="result-stage__title">'+stage.name+badge+'</div><div class="result-stage__desc">'+stage.desc+'</div></div></div>';
+      });
+      document.getElementById('quizWrap').style.display = 'none';
+      document.getElementById('quizResults').classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retakeBtn').addEventListener('click', function() {
+      document.getElementById('quizForm').reset();
+      document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('answered'));
+      document.getElementById('stagesDisplay').innerHTML = '';
+      document.getElementById('quizWrap').style.display = 'block';
+      document.getElementById('quizResults').classList.remove('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
