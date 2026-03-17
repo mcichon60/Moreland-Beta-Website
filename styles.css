@@ -648,6 +648,7 @@ p { line-height: 1.75; }
   background: var(--navy);
   border-color: var(--blue);
   color: var(--white);
+  grid-column: 2;
 }
 
 .service-card__icon {
@@ -736,9 +737,11 @@ p { line-height: 1.75; }
 
 @media (max-width: 900px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card--accent { grid-column: auto; }
 }
 @media (max-width: 600px) {
   .services-grid { grid-template-columns: 1fr; }
+  .service-card--accent { grid-column: auto; }
 }
 
 /* ============================================================
